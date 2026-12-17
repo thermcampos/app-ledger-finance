@@ -1,7 +1,8 @@
 package com.ledger.service;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import com.ledger.anthropic.AnthropicClient;
 import com.ledger.anthropic.AnthropicMessageRequest;
 import com.ledger.anthropic.AnthropicMessageResponse;
@@ -108,7 +109,7 @@ public class PdfImportService {
     List<ExtractedRow> extracted;
     try {
       extracted = mapper.readValue(stripCodeFences(text), new TypeReference<>() {});
-    } catch (IOException e) {
+    } catch (JacksonException e) {
       throw new WebApplicationException("Couldn't read that PDF, try a CSV export instead", 422);
     }
 
